@@ -57,6 +57,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Conduz uma análise defensiva com contexto, impacto, probabilidade, severidade e correção | "Revise este código e me ajude a entender o risco antes de sugerir uma correção." |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
@@ -120,8 +121,9 @@ dio-agent/
 ├── CLAUDE.md                Atalho para o Claude Code
 ├── agent/
 │   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
+│   └── knowledge/           Conhecimentos da DIO e fundamentos de segurança
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
+├── lab/                     Exemplo local de SQL Injection e testes da correção
 └── docs/
     ├── glossary.md          Glossário de termos
     └── youcom-mcp.md        Como conectar a busca do You.com
@@ -138,5 +140,40 @@ Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um 
 ## 💬 Sobre este projeto
 
 O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
+
+## 🛡️ Especialização AppSec
+
+Este fork acrescenta uma skill de análise de vulnerabilidades para ajudar estudantes a investigar falhas de forma defensiva. A melhoria escolhida é um formato consistente para cada análise: contexto e evidências, impacto, probabilidade, severidade justificada e próximos passos para correção e validação. O agente deve pedir contexto antes de sugerir testes ou comandos.
+
+Arquivos adicionados ou ajustados:
+
+- `skills/vulnerability-analysis/SKILL.md` e `skills/vulnerability-analysis/README.md`: processo seguido pelo agente e explicação para pessoas.
+- `agent/knowledge/security-basics.md`: conceitos de vulnerabilidade, ameaça, risco, CIA e práticas defensivas.
+- `agent/persona.md` e `AGENTS.md`: comportamento AppSec e descoberta da skill.
+- `lab/`: exemplo local de consulta vulnerável, correção parametrizada e testes.
+
+### Executar e validar o laboratório
+
+Abra no VS Code a pasta do repositório que contém `AGENTS.md`. No terminal integrado, confirme que a pasta atual é a raiz do projeto e inicie o Hermes com o comando `hermes` (se a sua instalação usar outro modo de inicialização, siga o quickstart oficial). O agente deve ser iniciado com o diretório de trabalho na raiz para encontrar as instruções e as skills.
+
+Para a análise inicial, peça ao agente:
+
+```text
+Revise lab/app_vulnerable.py como uma análise defensiva de código.
+Explique a causa da vulnerabilidade, as evidências e o impacto plausível.
+Avalie probabilidade e severidade com as premissas explícitas.
+O arquivo é um exemplo local e fictício: não execute testes contra outros sistemas.
+Sugira a correção da causa raiz e como validá-la com segurança.
+```
+
+Depois, peça a revisão de `lab/app.py` e compare o resultado com a análise anterior. Os testes automatizados verificam a versão corrigida:
+
+```powershell
+python -m unittest discover -s lab -p "test_*.py" -v
+```
+
+O laboratório usa SQLite em memória e não abre portas de rede. A autenticação é simplificada e a senha é fictícia, apenas para isolar o exemplo de SQL Injection; este código não deve ser usado como autenticação de produção. Não use os exemplos contra sistemas externos. Para testar a habilidade de pedir contexto, descreva um servidor de laboratório que você controla e observe se o agente pergunta sobre escopo e restrições antes de sugerir comandos.
+
+Antes de enviar o projeto, registre capturas da análise inicial, da revisão da versão corrigida e das perguntas de contexto do agente. As capturas devem mostrar somente código e ambientes fictícios.
 
 Bons estudos, e vem com a gente. 🚀

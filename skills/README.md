@@ -19,5 +19,6 @@ A lista oficial de skills, com quando usar cada uma, fica na seção **Skills** 
 1. Crie uma pasta dentro de `skills/` com um nome curto em inglês (ex.: `study-plan`).
 2. Adicione um arquivo `SKILL.md` com o cabeçalho (`name`, igual ao nome da pasta, e `description`, que diz quando usar a skill) e o processo passo a passo. Use as skills existentes como modelo.
 3. Registre a skill em dois lugares: na tabela da seção **Skills** do `AGENTS.md`, para o agente saber quando usá-la, e na tabela de skills do `README.md`, para o estudante saber que ela existe.
+4. Se a skill depender de conhecimento de domínio, documente-o em `agent/knowledge/` e indique em `AGENTS.md` quando consultá-lo.
 
 Mantenha a skill curta e direta. Ela é lida pelo agente a cada uso, então cada linha a mais custa tokens.
