@@ -1,3 +1,7 @@
+# DIO Agent AppSec Mentor
+
+> Especialização do DIO Agent como mentor de segurança de aplicações.
+
 # 🤖 DIO Agent
 
 > Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
